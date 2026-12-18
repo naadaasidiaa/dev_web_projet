@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Connectez-vous à votre espace CampusRide.">
+  <title>Se connecter — CampusRide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body{min-height:100vh;background:linear-gradient(135deg,#f4faf5,#eaf5ee);display:grid;place-items:center;padding:28px}
+    .auth-shell{width:min(100%,980px);display:grid;grid-template-columns:.9fr 1.1fr;background:#fff;border:1px solid #e0ebe3;border-radius:24px;overflow:hidden;box-shadow:0 20px 60px #0a3c2014}
+    .auth-aside{padding:48px;background:linear-gradient(145deg,#06432f,#0d7a43);color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-height:560px}
+    .auth-aside .brand,.auth-aside .brand b{color:#fff}.auth-aside .brand b span{color:#b8f28b}.auth-aside .brand small{color:#d2e9d9}
+    .auth-aside h1{font-size:clamp(32px,4vw,46px);line-height:1.12;letter-spacing:-1.5px;margin:45px 0 15px}.auth-aside p{color:#d5e9dc;line-height:1.7;font-size:14px}.auth-points{display:grid;gap:13px;margin-top:30px}.auth-points span{font-size:13px;color:#e6f4eb}
+    .auth-form-wrap{padding:54px 52px;display:flex;flex-direction:column;justify-content:center}.auth-form-wrap h2{font-size:30px;color:#123629;margin:0 0 8px}.auth-form-wrap>p{font-size:13px;color:#718078;margin:0 0 28px}.auth-form{display:grid;gap:17px}.auth-form label{font-size:12px;font-weight:700;color:#45584e}.auth-form input{display:block;width:100%;margin-top:7px;border:1px solid #dfe8e2;border-radius:9px;padding:14px;background:#fff;outline:none}.auth-form input:focus{border-color:#63b77f;box-shadow:0 0 0 3px #16a34a12}.auth-error{min-height:20px;color:#b42318;font-size:12px;margin:0}.auth-success{color:#087c3b;background:#effaf2;border-radius:9px;padding:10px 12px;font-size:12px;margin-bottom:16px}.auth-bottom{font-size:13px;color:#718078;margin-top:22px}.auth-bottom a{color:#087c3b;font-weight:800}.auth-home{font-size:12px;color:#718078;margin-top:15px}.auth-home a{color:#087c3b;font-weight:700}
+    @media(max-width:760px){.auth-shell{grid-template-columns:1fr}.auth-aside{min-height:0;padding:28px}.auth-aside h1{margin:28px 0 10px}.auth-points{margin-top:20px}.auth-form-wrap{padding:34px 24px}}
+  </style>
+</head>
+<body>
+  <main class="auth-shell">
+    <aside class="auth-aside">
+      <a class="brand" href="index.html" aria-label="CampusRide accueil"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="15" fill="#159653"/><path d="M10 29h28l-3-8a4 4 0 0 0-4-3H17a4 4 0 0 0-4 3l-3 8Z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M14 29v4m20-4v4M17 18l2-5h10l2 5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="17" cy="29" r="2.3" fill="#b9f28b"/><circle cx="31" cy="29" r="2.3" fill="#b9f28b"/></svg></span><span><b>Campus<span>Ride</span></b><small>Covoiturage en Tunisie</small></span></a>
+      <div><span class="eyebrow" style="color:#b8f28b">HEUREUX DE VOUS REVOIR</span><h1>Reprenez la route avec CampusRide.</h1><p>Connectez-vous pour retrouver vos trajets, vos réservations et la communauté CampusRide.</p><div class="auth-points"><span>✓ Retrouvez vos réservations</span><span>✓ Gérez vos trajets publiés</span><span>✓ Voyagez partout en Tunisie</span></div></div>
+      <small style="color:#b9d5c4">© <span id="loginYear"></span> CampusRide</small>
+    </aside>
+    <section class="auth-form-wrap">
+      <span class="eyebrow green">CONNEXION</span><h2>Se connecter</h2><p>Entrez votre identifiant ou votre adresse e-mail et votre mot de passe.</p>
+      <div id="createdNotice" class="auth-success" hidden>Votre compte a été créé. Connectez-vous avec vos identifiants.</div>
+      <form class="auth-form" id="standaloneLoginForm">
+        <label>Identifiant ou e-mail<input id="authIdentity" autocomplete="username" placeholder="Votre identifiant ou e-mail" required></label>
+        <label>Mot de passe<input id="authPassword" type="password" autocomplete="current-password" placeholder="Votre mot de passe" required></label>
+        <p class="auth-error" id="authError" role="alert"></p>
+        <button class="btn btn-primary full" type="submit">Se connecter</button>
+      </form>
+      <p class="auth-bottom">Vous n'avez pas encore de compte ? <a href="inscription.html">Créer un compte</a></p>
+      <p class="auth-home"><a href="index.html">← Retour à l'accueil</a></p>
+    </section>
+  </main>
+  <script src="connexion.js"></script>
+</body>
+</html>

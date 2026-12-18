@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon profil | CampusRide</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .profile-page{max-width:920px;margin:55px auto 80px;padding:0 22px}
+    .profile-panel{background:#fff;border:1px solid #e3ebe5;border-radius:18px;padding:30px;box-shadow:0 8px 28px rgba(20,50,32,.045)}
+    .profile-panel h1{font-size:30px;color:#173d2c;margin:8px 0}
+    .profile-panel>p{color:#718078;font-size:13px}
+    .profile-edit-grid{display:grid;grid-template-columns:220px 1fr;gap:34px;margin-top:28px;align-items:start}
+    .avatar-editor{display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px 15px;background:#f7faf7;border:1px solid #e8efe9;border-radius:14px}
+    .avatar-preview{width:132px;height:132px;object-fit:cover;border-radius:50%;border:4px solid #e4f1e7;box-shadow:0 4px 15px rgba(20,60,35,.1)}
+    .avatar-editor label{display:inline-flex;justify-content:center;align-items:center;padding:10px 14px;border-radius:9px;background:#176b49;color:white;font-size:12px;font-weight:700;cursor:pointer}
+    .avatar-editor input{position:absolute;width:1px;height:1px;opacity:0}
+    .avatar-editor small{font-size:10px;color:#7b8981;text-align:center;line-height:1.5}
+    .profile-fields{display:grid;gap:15px}
+    .profile-fields label{display:grid;gap:7px;color:#42574a;font-size:12px;font-weight:700}
+    .profile-fields input{width:100%;padding:13px 14px;border:1px solid #dfe7e1;border-radius:9px;font:inherit;font-size:13px;color:#34483d;background:#fff}
+    .profile-fields input[readonly]{background:#f7f9f7;color:#78857d}
+    .profile-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:7px}
+    .profile-notice{font-size:12px;color:#26734e;min-height:18px}
+    @media(max-width:640px){.profile-page{margin:30px auto 55px}.profile-panel{padding:22px 18px}.profile-edit-grid{grid-template-columns:1fr;gap:20px}.avatar-editor{max-width:300px;margin:auto;width:100%}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html#accueil"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="15" fill="#087c4b"/><path d="M10 29h28l-3-8a4 4 0 0 0-4-3H17a4 4 0 0 0-4 3l-3 8Z" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M14 29v4m20-4v4M17 18l2-5h10l2 5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="17" cy="29" r="2.3" fill="#b9f28b"/><circle cx="31" cy="29" r="2.3" fill="#b9f28b"/></svg></span><span><b>Campus<span>Ride</span></b><small>Covoiturage en Tunisie</small></span></a>
+    <nav class="main-nav"><a href="index.html#accueil">Accueil</a><a href="index.html#trajets">Trouver un trajet</a><a href="index.html#avis">Avis</a><a href="index.html#reservations">Mon espace</a></nav>
+    <a class="btn btn-primary btn-small" href="index.html">Retour au site</a>
+  </header>
+  <main class="profile-page">
+    <section class="profile-panel">
+      <span class="eyebrow green">VOTRE ESPACE PERSONNEL</span>
+      <h1>Mon profil</h1>
+      <p>Gérez vos informations personnelles et votre photo de profil CampusRide.</p>
+      <div class="profile-edit-grid">
+        <div class="avatar-editor">
+          <img id="avatarPreview" class="avatar-preview" src="assets/default-avatar.svg" alt="Aperçu de la photo de profil">
+          <label for="avatarInput">Choisir une photo</label>
+          <input id="avatarInput" type="file" accept="image/png,image/jpeg,image/webp">
+          <small>JPG, PNG ou WEBP · 5 Mo maximum.<br>Votre photo est enregistrée sur cet appareil.</small>
+        </div>
+        <form id="profileForm" class="profile-fields">
+          <label>Nom complet<input id="profileName" type="text" readonly></label>
+          <label>Identifiant<input id="profileUsername" type="text" readonly></label>
+          <label>Adresse e-mail<input id="profileEmail" type="email" readonly></label>
+          <div class="profile-actions"><button class="btn btn-primary" type="submit" id="saveProfile" disabled>Enregistrer la photo</button><a class="btn btn-outline" href="index.html#reservations">Mes trajets & réservations</a></div>
+          <p class="profile-notice" id="profileNotice" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script src="profil.js"></script>
+</body>
+</html>

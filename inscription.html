@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Créer un compte CampusRide pour rechercher et proposer des trajets partagés en Tunisie.">
+  <title>Inscription — CampusRide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body{min-height:100vh;background:linear-gradient(135deg,#f4faf5,#eaf5ee);display:grid;place-items:center;padding:28px}
+    .signup-shell{width:min(100%,980px);display:grid;grid-template-columns:.9fr 1.1fr;background:#fff;border:1px solid #e0ebe3;border-radius:24px;overflow:hidden;box-shadow:0 20px 60px #0a3c2014}
+    .signup-aside{padding:48px;background:linear-gradient(145deg,#06432f,#0d7a43);color:white;display:flex;flex-direction:column;justify-content:space-between;min-height:620px}
+    .signup-aside .brand{color:#fff}.signup-aside .brand b{color:#fff}.signup-aside .brand b span{color:#b8f28b}.signup-aside .brand small{color:#d2e9d9}
+    .signup-aside h1{font-size:clamp(32px,4vw,46px);line-height:1.12;letter-spacing:-1.5px;margin:45px 0 15px}.signup-aside p{color:#d5e9dc;line-height:1.7;font-size:14px}.signup-points{display:grid;gap:13px;margin-top:30px}.signup-points span{font-size:13px;color:#e6f4eb}
+    .signup-form-wrap{padding:44px 48px}.signup-form-wrap h2{font-size:29px;color:#123629;margin:0 0 8px}.signup-form-wrap>p{font-size:13px;color:#718078;margin:0 0 25px}.signup-form{display:grid;gap:13px}.signup-form label{font-size:12px;font-weight:700;color:#45584e}.signup-form input{display:block;width:100%;margin-top:7px;border:1px solid #dfe8e2;border-radius:9px;padding:13px;background:#fff;outline:none}.signup-form input:focus{border-color:#63b77f;box-shadow:0 0 0 3px #16a34a12}.signup-form .form-error{min-height:18px}.signup-bottom{font-size:13px;color:#718078;margin-top:20px}.signup-bottom a{color:#087c3b;font-weight:800}.signup-legal{font-size:10px;color:#87958d;line-height:1.5;margin-top:14px}
+    @media(max-width:760px){.signup-shell{grid-template-columns:1fr}.signup-aside{min-height:0;padding:28px}.signup-aside h1{margin:30px 0 10px}.signup-points{margin-top:20px}.signup-form-wrap{padding:30px 24px}}
+  </style>
+</head>
+<body>
+  <main class="signup-shell">
+    <aside class="signup-aside">
+      <a class="brand" href="index.html#accueil" aria-label="CampusRide accueil"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="15" fill="#159653"/><path d="M10 29h28l-3-8a4 4 0 0 0-4-3H17a4 4 0 0 0-4 3l-3 8Z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M14 29v4m20-4v4M17 18l2-5h10l2 5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="17" cy="29" r="2.3" fill="#b9f28b"/><circle cx="31" cy="29" r="2.3" fill="#b9f28b"/></svg></span><span><b>Campus<span>Ride</span></b><small>Covoiturage en Tunisie</small></span></a>
+      <div><span class="eyebrow" style="color:#b8f28b">REJOIGNEZ LA COMMUNAUTÉ</span><h1>La route est plus belle à plusieurs.</h1><p>Créez votre compte CampusRide pour publier vos trajets, trouver des conducteurs et gérer vos réservations.</p><div class="signup-points"><span>✓ Des trajets partout en Tunisie</span><span>✓ Un espace pour conducteurs et passagers</span><span>✓ Une mobilité plus économique et conviviale</span></div></div>
+      <small style="color:#b9d5c4">© <span id="signupYear"></span> CampusRide</small>
+    </aside>
+    <section class="signup-form-wrap">
+      <span class="eyebrow green">INSCRIPTION</span><h2>Créer votre compte</h2><p>Remplissez les champs ci-dessous pour rejoindre CampusRide.</p>
+      <form class="signup-form" id="signupForm">
+        <label>Nom et prénom<input id="signupName" autocomplete="name" maxlength="50" placeholder="Ex. Yassmine Ben Ali" required></label>
+        <label>Identifiant<input id="signupUsername" autocomplete="username" minlength="3" maxlength="24" placeholder="Ex. yassmine23" required></label>
+        <label>Adresse e-mail<input id="signupEmail" type="email" autocomplete="email" placeholder="exemple@email.com" required></label>
+        <label>Mot de passe<input id="signupPassword" type="password" autocomplete="new-password" minlength="6" placeholder="6 caractères minimum" required></label>
+        <label>Confirmer le mot de passe<input id="signupConfirm" type="password" autocomplete="new-password" minlength="6" placeholder="Répétez votre mot de passe" required></label>
+        <p class="form-error" id="signupError" role="alert"></p>
+        <button class="btn btn-primary full" type="submit">Créer mon compte</button>
+      </form>
+      <p class="signup-bottom">Vous avez déjà un compte ? <a href="connexion.html">Se connecter</a></p>
+      <p class="signup-legal">Version pédagogique : les comptes sont enregistrés localement dans ce navigateur. Pour un vrai site public, une base de données et une authentification sécurisée côté serveur sont nécessaires.</p>
+    </section>
+  </main>
+  <script src="auth.js"></script>
+</body>
+</html>
